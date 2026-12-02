@@ -17,6 +17,13 @@
     "binding": "ASSETS",
     // O Worker vê todas as requisições antes dos arquivos estáticos.
     "run_worker_first": true
-  }
-  // Sem "routes" de propósito: o domínio só é ligado depois da aprovação.
+  },
+  /* Domínio oficial, ligado em 2026-12-02. São rotas sobre os registros de DNS
+     já proxied (não "custom domain", que mexeria no DNS) e sem curinga de
+     subdomínio. Para devolver o domínio ao Framer: apagar este bloco E remover
+     as rotas no painel (o deploy sozinho pode não apagá-las). */
+  "routes": [
+    { "pattern": "pedeprodindo.com.br/*", "zone_name": "pedeprodindo.com.br" },
+    { "pattern": "www.pedeprodindo.com.br/*", "zone_name": "pedeprodindo.com.br" }
+  ]
 }
