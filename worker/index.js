@@ -28,9 +28,19 @@ const doSitemap = (caminho) => caminho === '/sitemap.xml';
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    /* Quem levava `http://` para `https://` era o Framer; com o Worker na
+       frente, a tarefa é dele. */
+    if (url.protocol === 'http:' && url.hostname.endsWith('pedeprodindo.com.br')) {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
+
     if (eLanding(url.pathname) || doSitemap(url.pathname)) return doFramer(request, url);
-    if (url.pathname.startsWith('/video/')) return doVideo(request, env);
-    return env.ASSETS.fetch(request);
+    const resposta = url.pathname.startsWith('/video/')
+      ? await doVideo(request, env)
+      : await env.ASSETS.fetch(request);
+    return comHsts(resposta);
   },
 
   /* Rebuild diário (`triggers.crons` no wrangler.jsonc): a grade do Instagram é
@@ -45,6 +55,14 @@ export default {
     console.log('Rebuild diário disparado.');
   },
 };
+
+/* O mesmo HSTS que o Framer já mandava neste domínio (e segue mandando nas
+   landings): sem `includeSubDomains`, para não alcançar os subdomínios. */
+function comHsts(resposta) {
+  const saida = new Response(resposta.body, resposta);
+  saida.headers.set('strict-transport-security', 'max-age=31536000');
+  return saida;
+}
 
 /* Os arquivos estáticos do Worker ignoram o header `Range` e devolvem o vídeo
    inteiro; o Safari (iPhone) precisa do 206 para tocar. Um intervalo só, que é
