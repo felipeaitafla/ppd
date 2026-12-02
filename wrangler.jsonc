@@ -5,6 +5,10 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
+  // Rebuild diário às 08:00 UTC (05:00 em Brasília), por causa do Instagram.
+  "triggers": {
+    "crons": ["0 8 * * *"]
+  },
   "build": {
     "command": "npm run build && node worker/preparar.mjs"
   },

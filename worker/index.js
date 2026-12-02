@@ -32,6 +32,18 @@ export default {
     if (url.pathname.startsWith('/video/')) return doVideo(request, env);
     return env.ASSETS.fetch(request);
   },
+
+  /* Rebuild diário (`triggers.crons` no wrangler.jsonc): a grade do Instagram é
+     buscada no build e os endereços das fotos vencem em poucos dias.
+     `DEPLOY_HOOK_URL` é um secret do Worker, cadastrado no painel; quem tiver a
+     URL consegue disparar builds, por isso ela não fica no repositório. Os
+     erros são lançados para a execução aparecer como falha no painel. */
+  async scheduled(_evento, env) {
+    if (!env.DEPLOY_HOOK_URL) throw new Error('Secret DEPLOY_HOOK_URL não cadastrado.');
+    const resposta = await fetch(env.DEPLOY_HOOK_URL, { method: 'POST' });
+    if (!resposta.ok) throw new Error(`Deploy Hook respondeu ${resposta.status}.`);
+    console.log('Rebuild diário disparado.');
+  },
 };
 
 /* Os arquivos estáticos do Worker ignoram o header `Range` e devolvem o vídeo
