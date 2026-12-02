@@ -441,6 +441,11 @@ _Atualizar aqui sempre que uma pendência for resolvida ou surgir._
   em "Nos acompanhe"; Facebook e LinkedIn do rodapé de referência não têm
   URL em `site.ts`. Os links estão no histórico do git.
 
+- [ ] **FAQ escondido da página** desde 2026-12-02, a pedido do Felipe.
+  `Faq.astro` e `src/data/faq.ts` seguem no repositório; sem o componente, o
+  JSON-LD de `FAQPage` também sai. Para voltar: importar em `index.astro` e
+  devolver o item `#faq` a `navLinks`.
+
 ### Escopo deliberado (não é esquecimento)
 
 - [ ] **Depoimentos: as cinco cidades filtram** (2026-10-05, os depoimentos

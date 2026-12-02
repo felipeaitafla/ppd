@@ -6,7 +6,6 @@ import Stores from '../components/Stores.astro';
 import Testimonials from '../components/Testimonials.astro';
 import AppleVerified from '../components/AppleVerified.astro';
 import Instagram from '../components/Instagram.astro';
-import Faq from '../components/Faq.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -36,12 +35,8 @@ import Footer from '../components/Footer.astro';
     <Instagram />
   </main>
 
-  {/* Passagem normal, sem efeito: a revelação em camadas que tapava o rodapé
-      com o FAQ saiu em 2026-09-08, quando o Figma trouxe as duas seções para
-      o mesmo cinza claro (#F6F6F6) — sem a borda entre os tons, a camada
-      perdia o sentido, exatamente como em economia circular → unidades em
-      2026-09-04. `Revelacao.astro` segue no repositório como implementação
-      de referência, sem ninguém que o importe. */}
-  <Faq />
+  {/* O FAQ está escondido desde 2026-12-02, a pedido do Felipe. Para voltar:
+      importar `Faq.astro`, renderizar `<Faq />` aqui, antes do rodapé, e
+      devolver o item a `navLinks` (`src/data/site.ts`). */}
   <Footer />
 </Layout>

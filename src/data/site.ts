@@ -13,7 +13,6 @@ export const navLinks = [
   { label: 'Economia Circular', href: '#economia-circular' },
   { label: 'Unidades', href: '#unidades' },
   { label: 'Autorizada', href: '#autorizada' },
-  { label: 'FAQ', href: '#faq' },
 ];
 
 /* Número real desde 2026-09-30 (+55 55 3313-4188). A mensagem pronta ainda
