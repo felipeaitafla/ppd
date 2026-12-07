@@ -1,30 +1,9 @@
-/* Roteador do pedeprodindo.com.br: as landing pages continuam no Framer, todo
-   o resto vem dos arquivos estáticos do site novo. */
+/* Roteador do pedeprodindo.com.br: o que existe no site novo sai dos arquivos
+   estáticos; todo o resto vai para o Framer, onde moram as landing pages. Uma
+   página publicada lá aparece no domínio sozinha, sem mexer aqui. Só vale para
+   os dois hosts das rotas (raiz e www), não para os outros subdomínios. */
 
 const FRAMER = 'regular-process-177170.framer.app';
-
-/* Caminhos que ficam no Framer (lista tirada do sitemap.xml dele). Cada um
-   vale para si e para o que vier abaixo (`/sb` e `/sb/...`), mas não para
-   outro caminho que só comece com as mesmas letras. */
-const LANDINGS = [
-  '/reparo',
-  '/ppdlab',
-  '/ppdlab-fb',
-  '/seminovos',
-  '/santiago',
-  '/ijui',
-  '/sb',
-  '/sb-2',
-  '/sr',
-  '/sa',
-];
-
-const eLanding = (caminho) =>
-  LANDINGS.some((landing) => caminho === landing || caminho.startsWith(`${landing}/`));
-
-/* O sitemap também vem do Framer: ele lista a home e todas as landings,
-   enquanto o do site novo só conhece a home. */
-const doSitemap = (caminho) => caminho === '/sitemap.xml';
 
 export default {
   async fetch(request, env) {
@@ -37,10 +16,16 @@ export default {
       return Response.redirect(url.href, 308);
     }
 
-    if (eLanding(url.pathname) || doSitemap(url.pathname)) return doFramer(request, url);
+    /* O sitemap vem do Framer, que lista a home e todas as landings (o do site
+       novo só conhece a home). Envio (POST etc.) também: o site novo é só
+       leitura, e consultar os arquivos antes gastaria o corpo do pedido. */
+    const leitura = request.method === 'GET' || request.method === 'HEAD';
+    if (url.pathname === '/sitemap.xml' || !leitura) return doFramer(request, url);
+
     const resposta = url.pathname.startsWith('/video/')
       ? await doVideo(request, env)
       : await env.ASSETS.fetch(request);
+    if (resposta.status === 404) return doFramer(request, url);
     return comHsts(resposta);
   },
 
