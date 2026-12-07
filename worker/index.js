@@ -9,6 +9,7 @@ const FRAMER = 'regular-process-177170.framer.app';
 const LANDINGS = [
   '/reparo',
   '/ppdlab',
+  '/ppdlab-fb',
   '/seminovos',
   '/santiago',
   '/ijui',
